@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>مطعمك ببيتك</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{--bg:#111318;--bg2:#1A1D24;--bg3:#22262F;--bg4:#2A2F3A;--text:#F0F2F5;--text2:#A8AEBB;--text3:#6B7280;--orange:#FF6B35;--orange2:#E85D26;--orange-bg:rgba(255,107,53,0.12);--orange-border:rgba(255,107,53,0.35);--border:#2E3340;--border2:#3A4052;--err:#EF4444;--wa:#25D366}
+html,body{height:100%;background:#0D1117}
+body{display:flex;align-items:flex-start;justify-content:center;padding:12px 0;direction:rtl}
+.app{width:100%;max-width:420px;background:var(--bg);border:0.5px solid var(--border2);border-radius:28px;overflow:hidden;min-height:720px;display:flex;flex-direction:column}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.active{display:flex}
+.header{padding:18px 20px 14px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--bg2)}
+.back-btn{background:var(--bg3);border:none;cursor:pointer;color:var(--text2);font-size:18px;padding:7px;display:flex;align-items:center;border-radius:9px}
+.logo-area{display:flex;flex-direction:column;align-items:center;padding:36px 20px 28px;background:var(--bg)}
+.content{padding:20px;flex:1;overflow-y:auto}
+.field-group{margin-bottom:16px}
+.field-label{font-size:13px;color:var(--text2);margin-bottom:7px;display:block;font-weight:500}
+.field-input{width:100%;padding:12px 14px;border:0.5px solid var(--border2);border-radius:11px;font-size:15px;direction:rtl;background:var(--bg3);color:var(--text);outline:none;transition:border-color 0.2s}
+.field-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,53,0.15)}
+.field-input option{background:var(--bg3);color:var(--text)}
+.phone-wrap{display:flex;gap:8px}
+.phone-prefix{padding:12px 14px;border:0.5px solid var(--border2);border-radius:11px;font-size:14px;color:var(--text2);background:var(--bg4);white-space:nowrap;font-weight:500}
+.btn-primary{width:100%;padding:14px;background:var(--orange);color:#fff;border:none;border-radius:13px;font-size:16px;font-weight:500;cursor:pointer;margin-top:8px;transition:opacity 0.15s,transform 0.1s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:active{opacity:0.85;transform:scale(0.98)}
+.btn-outline{width:100%;padding:13px;background:transparent;color:var(--orange);border:1.5px solid var(--orange-border);border-radius:13px;font-size:15px;font-weight:500;cursor:pointer;margin-top:10px;transition:background 0.15s}
+.btn-wa{width:100%;padding:14px;background:var(--wa);color:#fff;border:none;border-radius:13px;font-size:16px;font-weight:500;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-wa:active{opacity:0.85}
+.otp-row{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.otp-input{width:52px;height:58px;border:0.5px solid var(--border2);border-radius:12px;font-size:24px;font-weight:500;text-align:center;background:var(--bg3);color:var(--text);outline:none;transition:border-color 0.2s}
+.otp-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,53,0.15)}
+.section-title{font-size:16px;font-weight:500;color:var(--text);margin-bottom:14px}
+.restaurant-card{border:0.5px solid var(--border);border-radius:15px;padding:14px 16px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:border-color 0.15s,background 0.15s;background:var(--bg2)}
+.restaurant-card:hover{border-color:var(--orange);background:var(--bg3)}
+.rest-icon{width:46px;height:46px;border-radius:12px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:0.5px solid var(--border)}
+.rest-name{font-size:15px;font-weight:500;color:var(--text)}
+.rest-type{font-size:12px;color:var(--text3);margin-top:3px}
+.rest-rating{font-size:12px;color:var(--orange);font-weight:500}
+.search-bar{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border2);border-radius:12px;padding:11px 14px;margin-bottom:16px;background:var(--bg3)}
+.search-bar input{border:none;outline:none;flex:1;font-size:14px;direction:rtl;background:transparent;color:var(--text)}
+.search-bar input::placeholder{color:var(--text3)}
+.menu-item{border:0.5px solid var(--border);border-radius:13px;padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;background:var(--bg2)}
+.item-name{font-size:14px;font-weight:500;color:var(--text)}
+.item-price{font-size:13px;color:var(--orange);margin-top:3px}
+.qty-ctrl{display:flex;align-items:center;gap:8px}
+.qty-btn{width:30px;height:30px;border:0.5px solid var(--border2);border-radius:9px;background:var(--bg3);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--text2)}
+.qty-btn:active{background:var(--orange-bg);color:var(--orange)}
+.qty-val{font-size:15px;font-weight:500;min-width:22px;text-align:center;color:var(--text)}
+.delivery-card{border:0.5px solid var(--border);border-radius:15px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color 0.15s,background 0.15s;background:var(--bg2)}
+.delivery-card:hover{border-color:var(--orange);background:var(--bg3)}
+.delivery-card.selected{border-color:var(--orange);background:var(--orange-bg)}
+.delivery-name{font-size:15px;font-weight:500;color:var(--text)}
+.delivery-meta{font-size:12px;color:var(--text3);margin-top:5px}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:0.5px solid var(--border)}
+.summary-row:last-child{border-bottom:none}
+.summary-label{font-size:14px;color:var(--text2)}
+.summary-val{font-size:14px;font-weight:500;color:var(--text)}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;background:var(--orange-bg);border:0.5px solid var(--orange-border);border-radius:13px;margin-top:14px}
+.total-label{font-size:15px;font-weight:500;color:var(--orange)}
+.total-val{font-size:20px;font-weight:500;color:var(--orange)}
+.pay-card{border:0.5px solid var(--border);border-radius:15px;padding:16px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:border-color 0.15s,background 0.15s;background:var(--bg2)}
+.pay-card:hover{border-color:var(--orange);background:var(--bg3)}
+.pay-card.selected{border-color:var(--orange);background:var(--orange-bg)}
+.pay-icon{width:42px;height:42px;border-radius:11px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:20px;border:0.5px solid var(--border)}
+.pay-title{font-size:15px;font-weight:500;color:var(--text)}
+.pay-sub{font-size:12px;color:var(--text3);margin-top:3px}
+.shamcash-box{background:var(--bg3);border:0.5px solid var(--orange-border);border-radius:13px;padding:18px;margin:16px 0;text-align:center}
+.shamcash-num{font-size:22px;font-weight:500;color:var(--orange);letter-spacing:3px}
+.note-field{width:100%;padding:12px 14px;border:0.5px solid var(--border2);border-radius:11px;font-size:14px;direction:rtl;resize:none;min-height:80px;background:var(--bg3);color:var(--text);outline:none;font-family:inherit}
+.note-field:focus{border-color:var(--orange)}
+.note-field::placeholder{color:var(--text3)}
+.steps-bar{display:flex;gap:4px;padding:0 20px 14px;background:var(--bg2)}
+.step-dot{flex:1;height:3px;border-radius:2px;background:var(--border2)}
+.step-dot.done{background:var(--orange)}
+.err-msg{font-size:12px;color:var(--err);margin-top:6px}
+.info-box{background:var(--bg3);border:0.5px solid var(--border2);border-radius:11px;padding:12px 14px;font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:16px}
+.tag{display:inline-block;background:var(--bg4);color:var(--orange);font-size:11px;padding:3px 10px;border-radius:20px;margin-right:4px;border:0.5px solid var(--orange-border)}
+.top-bar{background:var(--orange2);padding:22px 20px 16px}
+.wa-sent-box{background:var(--bg3);border:0.5px solid var(--wa);border-radius:14px;padding:18px;margin:16px 0;text-align:center}
+.success-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px}
+.success-icon{width:82px;height:82px;border-radius:50%;background:var(--orange-bg);border:0.5px solid var(--orange-border);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ===== SPLASH ===== -->
+  <div class="screen active" id="s-splash">
+    <div class="logo-area" style="flex:1;justify-content:center">
+      <svg width="140" height="140" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="180" height="180" rx="36" fill="#E85D26"/>
+        <rect x="9" y="9" width="162" height="162" rx="28" fill="#C94E1C"/>
+        <rect x="38" y="88" width="104" height="46" rx="10" fill="#fff"/>
+        <rect x="50" y="98" width="18" height="26" rx="5" fill="#E85D26"/>
+        <rect x="76" y="98" width="18" height="26" rx="5" fill="#E85D26"/>
+        <rect x="102" y="98" width="18" height="26" rx="5" fill="#E85D26"/>
+        <rect x="34" y="82" width="112" height="10" rx="5" fill="#fff"/>
+        <path d="M60 72 Q90 42 120 72" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <circle cx="90" cy="68" r="6" fill="#fff"/>
+        <circle cx="90" cy="68" r="3" fill="#E85D26"/>
+      </svg>
+      <div style="font-size:24px;font-weight:500;color:#FF6B35;margin-top:16px">مطعمك ببيتك</div>
+      <div style="font-size:13px;color:var(--text3);margin-top:6px">أطيب المطاعم توصل لبابك</div>
+    </div>
+    <div style="padding:0 20px 36px">
+      <button class="btn-primary" onclick="show('s-register')"><i class="ti ti-user-plus"></i> إنشاء حساب جديد</button>
+      <button class="btn-outline" onclick="quickLogin()">تسجيل الدخول</button>
+    </div>
+  </div>
+
+  <!-- ===== REGISTER ===== -->
+  <div class="screen" id="s-register">
+    <div class="header">
+      <button class="back-btn" onclick="show('s-splash')"><i class="ti ti-arrow-right"></i></button>
+      <div><div style="font-size:16px;font-weight:500;color:var(--text)">إنشاء حساب</div><div style="font-size:12px;color:var(--text3)">أدخل بياناتك للمتابعة</div></div>
+    </div>
+    <div class="steps-bar"><div class="step-dot done"></div><div class="step-dot"></div><div class="step-dot"></div></div>
+    <div class="content">
+      <div class="field-group">
+        <label class="field-label">الاسم الكامل</label>
+        <input class="field-input" id="reg-name" type="text" placeholder="مثال: أحمد محمد">
+      </div>
+      <div class="field-group">
+        <label class="field-label">رقم الهاتف السوري</label>
+        <div class="phone-wrap">
+          <span class="phone-prefix">+963</span>
+          <input class="field-input" id="reg-phone" type="tel" placeholder="9XXXXXXXX" maxlength="9" style="flex:1" oninput="validatePhone(this)">
+        </div>
+        <div class="err-msg" id="phone-err" style="display:none">الرقم يجب أن يبدأ بـ 9 ويتكون من 9 أرقام</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">المحافظة</label>
+        <select class="field-input" id="reg-gov">
+          <option value="">اختر محافظتك</option>
+          <option value="دمشق" selected>دمشق</option>
+          <option value="ريف دمشق">ريف دمشق</option>
+          <option value="حلب">حلب</option>
+          <option value="حمص">حمص</option>
+          <option value="حماة">حماة</option>
+          <option value="اللاذقية">اللاذقية</option>
+          <option value="طرطوس">طرطوس</option>
+          <option value="دير الزور">دير الزور</option>
+          <option value="إدلب">إدلب</option>
+        </select>
+      </div>
+      <button class="btn-wa" onclick="doRegister()"><i class="ti ti-brand-whatsapp"></i> إرسال رمز التحقق عبر واتساب</button>
+      <div class="info-box" style="margin-top:14px"><i class="ti ti-info-circle" style="font-size:14px;vertical-align:-2px;margin-left:4px"></i>سيُرسل رمز تحقق من 6 أرقام إلى رقمك عبر واتساب</div>
+    </div>
+  </div>
+
+  <!-- ===== OTP ===== -->
+  <div class="screen" id="s-otp">
+    <div class="header">
+      <button class="back-btn" onclick="show('s-register')"><i class="ti ti-arrow-right"></i></button>
+      <div><div style="font-size:16px;font-weight:500;color:var(--text)">رمز التحقق</div><div style="font-size:12px;color:var(--text3)" id="otp-sub">أدخل الرمز المرسل إلى رقمك</div></div>
+    </div>
+    <div class="steps-bar"><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot"></div></div>
+    <div class="content" style="text-align:center">
+      <div style="background:var(--bg3);border-radius:12px;padding:16px;margin-bottom:20px;border:0.5px solid var(--border)">
+        <div style="font-size:12px;color:var(--text3);margin-bottom:6px">الرمز المُرسَل للواتساب</div>
+        <div style="font-size:30px;font-weight:500;color:var(--orange);letter-spacing:10px" id="demo-code">——</div>
+      </div>
+      <div class="otp-row">
+        <input class="otp-input" maxlength="1" id="o1" oninput="otpNext(this,'o2')">
+        <input class="otp-input" maxlength="1" id="o2" oninput="otpNext(this,'o3')">
+        <input class="otp-input" maxlength="1" id="o3" oninput="otpNext(this,'o4')">
+        <input class="otp-input" maxlength="1" id="o4" oninput="otpNext(this,'o5')">
+        <input class="otp-input" maxlength="1" id="o5" oninput="otpNext(this,'o6')">
+        <input class="otp-input" maxlength="1" id="o6" oninput="otpNext(this,null)">
+      </div>
+      <div class="err-msg" id="otp-err" style="display:none;text-align:center;margin-bottom:10px">الرمز غير صحيح، حاول مجدداً</div>
+      <button class="btn-primary" onclick="doOTP()"><i class="ti ti-check"></i> تأكيد الرمز</button>
+      <div style="margin-top:16px;font-size:13px;color:var(--text3)">لم يصلك الرمز؟ <span style="color:var(--orange);cursor:pointer" onclick="resendOTP()">إعادة الإرسال</span></div>
+    </div>
+  </div>
+
+  <!-- ===== RESTAURANTS ===== -->
+  <div class="screen" id="s-restaurants">
+    <div class="top-bar">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.75)" id="user-gov-label">دمشق</div>
+          <div style="font-size:18px;font-weight:500;color:#fff">مرحباً <span id="user-name-label">—</span></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.15);border-radius:11px;padding:9px 11px">
+          <i class="ti ti-user" style="font-size:18px;color:#fff"></i>
+        </div>
+      </div>
+      <div class="search-bar" style="background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.15)">
+        <i class="ti ti-search" style="color:rgba(255,255,255,0.6);font-size:16px"></i>
+        <input placeholder="ابحث عن مطعم..." id="rest-search" oninput="filterRestaurants()" style="color:#fff">
+      </div>
+    </div>
+    <div class="content" id="rest-list" style="padding-top:18px"></div>
+  </div>
+
+  <!-- ===== MENU ===== -->
+  <div class="screen" id="s-menu">
+    <div class="header">
+      <button class="back-btn" onclick="show('s-restaurants')"><i class="ti ti-arrow-right"></i></button>
+      <div style="flex:1">
+        <div style="font-size:16px;font-weight:500;color:var(--text)" id="menu-rest-name"></div>
+        <div style="font-size:12px;color:var(--text3)" id="menu-rest-type"></div>
+      </div>
+    </div>
+    <div class="content" id="menu-content"></div>
+    <div style="padding:14px 20px 20px;border-top:0.5px solid var(--border);background:var(--bg2)">
+      <div class="field-group" style="margin-bottom:12px">
+        <label class="field-label"><i class="ti ti-notes" style="font-size:13px;vertical-align:-1px;margin-left:4px"></i>ملاحظات للمطعم</label>
+        <textarea class="note-field" id="order-notes" placeholder="مثال: بدون بصل، الحار قليلاً..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="font-size:14px;color:var(--text2)">المجموع:</span>
+        <span style="font-size:17px;font-weight:500;color:var(--orange)" id="menu-total">0 ل.س</span>
+      </div>
+      <button class="btn-primary" onclick="goDelivery()">اختيار التوصيل <i class="ti ti-arrow-left" style="font-size:14px;vertical-align:-1px"></i></button>
+    </div>
+  </div>
+
+  <!-- ===== DELIVERY ===== -->
+  <div class="screen" id="s-delivery">
+    <div class="header">
+      <button class="back-btn" onclick="show('s-menu')"><i class="ti ti-arrow-right"></i></button>
+      <div><div style="font-size:16px;font-weight:500;color:var(--text)">شركة التوصيل</div><div style="font-size:12px;color:var(--text3)">اختر من يوصل طلبك</div></div>
+    </div>
+    <div class="content">
+      <div class="info-box"><i class="ti ti-cash" style="font-size:14px;vertical-align:-2px;margin-left:4px;color:var(--orange)"></i>رسوم التوصيل تُدفع نقداً للمندوب عند الاستلام</div>
+      <div id="delivery-list"></div>
+      <button class="btn-primary" style="margin-top:8px" onclick="goSummary()">متابعة <i class="ti ti-arrow-left" style="font-size:14px;vertical-align:-1px"></i></button>
+    </div>
+  </div>
+
+  <!-- ===== SUMMARY ===== -->
+  <div class="screen" id="s-summary">
+    <div class="header">
+      <button class="back-btn" onclick="show('s-delivery')"><i class="ti ti-arrow-right"></i></button>
+      <div><div style="font-size:16px;font-weight:500;color:var(--text)">ملخص الطلب</div></div>
+    </div>
+    <div class="content" id="summary-content"></div>
+    <div style="padding:14px 20px 20px;border-top:0.5px solid var(--border);background:var(--bg2)">
+      <button class="btn-primary" onclick="show('s-payment')">طريقة الدفع <i class="ti ti-arrow-left" style="font-size:14px;vertical-align:-1px"></i></button>
+    </div>
+  </div>
+
+  <!-- ===== PAYMENT ===== -->
+  <div class="screen" id="s-payment">
+    <div class="header">
+      <button class="back-btn" onclick="show('s-summary')"><i class="ti ti-arrow-right"></i></button>
+      <div><div style="font-size:16px;font-weight:500;color:var(--text)">طريقة الدفع</div></div>
+    </div>
+    <div class="content">
+      <div class="pay-card" id="pay-cash" onclick="selectPay('cash')">
+        <div class="pay-icon">💵</div>
+        <div><div class="pay-title">دفع نقدي (كاش)</div><div class="pay-sub">ادفع للمندوب عند الاستلام</div></div>
+      </div>
+      <div class="pay-card" id="pay-sham" onclick="selectPay('sham')">
+        <div class="pay-icon">📱</div>
+        <div><div class="pay-title">تحويل شام كاش</div><div class="pay-sub">حوّل المبلغ لحساب المطعم مسبقاً</div></div>
+      </div>
+      <div id="shamcash-details" style="display:none">
+        <div class="shamcash-box">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:6px">حساب شام كاش الخاص بالمطعم</div>
+          <div class="shamcash-num" id="sham-num">0946157464</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:8px">حوّل المبلغ ثم اضغط الزر أدناه</div>
+        </div>
+      </div>
+      <div id="send-section" style="display:none;margin-top:8px">
+        <button class="btn-wa" id="btn-open-wa" onclick="openWhatsapp()">
+          <i class="ti ti-brand-whatsapp"></i> فتح واتساب وإرسال الطلب
+        </button>
+        <div id="waiting-box" style="display:none;margin-top:12px">
+          <div class="wa-sent-box">
+            <div style="font-size:13px;color:var(--text2);margin-bottom:12px">بعد إرسال الرسالة في واتساب اضغط:</div>
+            <button onclick="confirmDone()" style="width:100%;padding:13px;background:var(--orange);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
+              <i class="ti ti-check"></i> تم الإرسال — متابعة
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS ===== -->
+  <div class="screen" id="s-success">
+    <div class="success-screen">
+      <div class="success-icon">
+        <i class="ti ti-check" style="font-size:38px;color:var(--orange)"></i>
+      </div>
+      <div style="font-size:20px;font-weight:500;color:var(--text);margin-bottom:10px;text-align:center">تم استلام طلبك!</div>
+      <div style="font-size:14px;color:var(--text2);text-align:center;line-height:1.7" id="success-msg"></div>
+      <div style="margin-top:22px;padding:16px;background:var(--bg3);border:0.5px solid var(--border);border-radius:15px;width:100%">
+        <div style="font-size:12px;color:var(--text3);margin-bottom:10px;text-align:center">تفاصيل الطلب</div>
+        <div id="order-ref" style="font-size:13px;color:var(--text);line-height:2"></div>
+      </div>
+      <button class="btn-primary" style="margin-top:20px;width:100%" onclick="newOrder()">
+        <i class="ti ti-plus"></i> طلب جديد
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const RESTAURANT_PHONE="963946157464";
+const state={user:{name:'',phone:'',gov:'دمشق'},selectedRest:null,cart:{},selectedDelivery:null,payMethod:null,demoOTP:''};
+
+const restaurants=[
+  {id:1,name:'مطعم الشام الأصيل',type:'مشاوي وكباب',rating:'4.8',icon:'🍖',phone:RESTAURANT_PHONE,shamcash:'0946157464',
+   menu:[{id:'m1',name:'كباب حلبي',price:15000,cat:'مشاوي'},{id:'m2',name:'شيش طاووق',price:18000,cat:'مشاوي'},{id:'m3',name:'كفتة مشوية',price:14000,cat:'مشاوي'},{id:'m4',name:'حمص بالطحينة',price:5000,cat:'مقبلات'},{id:'d1',name:'عصير ليمون',price:4000,cat:'مشروبات'},{id:'d2',name:'مياه معدنية',price:1500,cat:'مشروبات'}]},
+  {id:2,name:'بيتزا رومانو',type:'بيتزا وباستا',rating:'4.6',icon:'🍕',phone:RESTAURANT_PHONE,shamcash:'0946157464',
+   menu:[{id:'p1',name:'بيتزا مارغريتا',price:20000,cat:'بيتزا'},{id:'p2',name:'بيتزا بيبروني',price:25000,cat:'بيتزا'},{id:'p3',name:'باستا كاربونارا',price:22000,cat:'باستا'},{id:'d1',name:'كوكا كولا',price:2500,cat:'مشروبات'},{id:'d2',name:'عصير طبيعي',price:5000,cat:'مشروبات'}]},
+  {id:3,name:'برغر هاوس',type:'برغر وساندويشات',rating:'4.5',icon:'🍔',phone:RESTAURANT_PHONE,shamcash:'0946157464',
+   menu:[{id:'b1',name:'برغر كلاسيك',price:18000,cat:'برغر'},{id:'b2',name:'برغر دبل',price:25000,cat:'برغر'},{id:'b3',name:'تشيكن برغر',price:20000,cat:'برغر'},{id:'b4',name:'بطاطس مقلية',price:8000,cat:'جانبي'},{id:'d1',name:'بيبسي',price:2000,cat:'مشروبات'}]},
+  {id:4,name:'مطعم الزيتونة',type:'أكلات شعبية سورية',rating:'4.9',icon:'🫒',phone:RESTAURANT_PHONE,shamcash:'0946157464',
+   menu:[{id:'z1',name:'فول مدمس',price:6000,cat:'وجبات'},{id:'z2',name:'فلافل',price:5000,cat:'وجبات'},{id:'z3',name:'فتة حمص',price:10000,cat:'وجبات'},{id:'z4',name:'مناقيش زعتر',price:4000,cat:'وجبات'},{id:'d1',name:'شاي بالنعناع',price:2000,cat:'مشروبات'},{id:'d2',name:'لبن عيران',price:3000,cat:'مشروبات'}]},
+];
+
+const deliveries=[
+  {id:'d1',name:'توصيل دمشق السريع',time:'20-30 دقيقة',fee:5000},
+  {id:'d2',name:'ويصلك',time:'25-40 دقيقة',fee:4000},
+  {id:'d3',name:'فليت اكسبرس',time:'30-45 دقيقة',fee:3500},
+];
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='s-restaurants')renderRestaurants();}
+function quickLogin(){state.user={name:'زبون',phone:'+963900000000',gov:'دمشق'};document.getElementById('user-name-label').textContent='زبون';document.getElementById('user-gov-label').textContent='دمشق';show('s-restaurants');}
+function validatePhone(i){const v=i.value.replace(/\D/g,'');i.value=v;document.getElementById('phone-err').style.display=(v.length>0&&(v[0]!=='9'||v.length>9))?'block':'none';}
+
+function doRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim();
+  const gov=document.getElementById('reg-gov').value;
+  if(!name){alert('يرجى إدخال الاسم الكامل');return;}
+  if(phone.length!==9||phone[0]!=='9'){document.getElementById('phone-err').style.display='block';return;}
+  if(!gov){alert('يرجى اختيار المحافظة');return;}
+  state.user={name,phone:'+963'+phone,gov};
+  state.demoOTP=String(Math.floor(100000+Math.random()*900000));
+  document.getElementById('demo-code').textContent=state.demoOTP;
+  document.getElementById('otp-sub').textContent='أدخل الرمز المرسل إلى +963'+phone;
+  const msg=encodeURIComponent('🔐 رمز التحقق من تطبيق *مطعمك ببيتك*\n\nرمزك هو: *'+state.demoOTP+'*\n\nصالح لمدة 5 دقائق. لا تشاركه مع أحد.');
+  window.open('https://wa.me/'+RESTAURANT_PHONE+'?text='+msg,'_blank');
+  show('s-otp');
+}
+
+function resendOTP(){
+  state.demoOTP=String(Math.floor(100000+Math.random()*900000));
+  document.getElementById('demo-code').textContent=state.demoOTP;
+  const msg=encodeURIComponent('🔐 رمز التحقق الجديد من تطبيق *مطعمك ببيتك*\n\nرمزك هو: *'+state.demoOTP+'*\n\nصالح لمدة 5 دقائق.');
+  window.open('https://wa.me/'+RESTAURANT_PHONE+'?text='+msg,'_blank');
+}
+
+function otpNext(el,nxt){if(el.value.length===1&&nxt)document.getElementById(nxt).focus();}
+
+function doOTP(){
+  const code=['o1','o2','o3','o4','o5','o6'].map(id=>document.getElementById(id).value).join('');
+  if(code===state.demoOTP){
+    document.getElementById('user-name-label').textContent=state.user.name.split(' ')[0];
+    document.getElementById('user-gov-label').textContent=state.user.gov;
+    show('s-restaurants');
+  } else {
+    document.getElementById('otp-err').style.display='block';
+    ['o1','o2','o3','o4','o5','o6'].forEach(id=>{document.getElementById(id).style.borderColor='var(--err)';});
+    setTimeout(()=>{['o1','o2','o3','o4','o5','o6'].forEach(id=>{document.getElementById(id).style.borderColor='';});document.getElementById('otp-err').style.display='none';},2500);
+  }
+}
+
+function renderRestaurants(f=''){
+  const filtered=restaurants.filter(r=>r.name.includes(f)||r.type.includes(f));
+  document.getElementById('rest-list').innerHTML='<div class="section-title">مطاعم '+(state.user.gov||'دمشق')+'</div>'+
+    filtered.map(r=>'<div class="restaurant-card" onclick="openMenu('+r.id+')"><div class="rest-icon">'+r.icon+'</div><div style="flex:1"><div class="rest-name">'+r.name+'</div><div class="rest-type">'+r.type+'</div></div><div class="rest-rating"><i class="ti ti-star" style="font-size:12px;vertical-align:-1px"></i> '+r.rating+'</div></div>').join('');
+}
+function filterRestaurants(){renderRestaurants(document.getElementById('rest-search').value.trim());}
+
+function openMenu(id){
+  state.selectedRest=restaurants.find(r=>r.id===id);state.cart={};
+  document.getElementById('menu-rest-name').textContent=state.selectedRest.name;
+  document.getElementById('menu-rest-type').textContent=state.selectedRest.type;
+  renderMenu();show('s-menu');
+}
+
+function renderMenu(){
+  const cats=[...new Set(state.selectedRest.menu.map(i=>i.cat))];
+  document.getElementById('menu-content').innerHTML=cats.map(cat=>'<div style="margin:14px 0 8px"><span class="tag">'+cat+'</span></div>'+
+    state.selectedRest.menu.filter(i=>i.cat===cat).map(item=>'<div class="menu-item"><div style="flex:1"><div class="item-name">'+item.name+'</div><div class="item-price">'+item.price.toLocaleString()+' ل.س</div></div><div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(\''+item.id+'\',-1)">−</button><span class="qty-val" id="qty-'+item.id+'">'+(state.cart[item.id]||0)+'</span><button class="qty-btn" onclick="changeQty(\''+item.id+'\',1)">+</button></div></div>').join('')).join('');
+  updateMenuTotal();
+}
+
+function changeQty(id,d){state.cart[id]=Math.max(0,(state.cart[id]||0)+d);document.getElementById('qty-'+id).textContent=state.cart[id];updateMenuTotal();}
+function updateMenuTotal(){let t=0;state.selectedRest.menu.forEach(i=>t+=(state.cart[i.id]||0)*i.price);document.getElementById('menu-total').textContent=t.toLocaleString()+' ل.س';}
+function getTotal(){let t=0;state.selectedRest.menu.forEach(i=>t+=(state.cart[i.id]||0)*i.price);return t;}
+
+function goDelivery(){
+  if(getTotal()===0){alert('يرجى اختيار وجبة واحدة على الأقل');return;}
+  document.getElementById('delivery-list').innerHTML=deliveries.map(d=>'<div class="delivery-card" id="dc-'+d.id+'" onclick="selectDelivery(\''+d.id+'\')"><div class="delivery-name"><i class="ti ti-motorbike" style="font-size:15px;vertical-align:-2px;margin-left:6px"></i>'+d.name+'</div><div class="delivery-meta"><i class="ti ti-clock" style="font-size:12px;vertical-align:-1px"></i> '+d.time+' · رسوم: <span style="color:var(--orange)">'+d.fee.toLocaleString()+' ل.س</span> كاش</div></div>').join('');
+  show('s-delivery');
+}
+
+function selectDelivery(id){
+  state.selectedDelivery=deliveries.find(d=>d.id===id);
+  document.querySelectorAll('.delivery-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('dc-'+id).classList.add('selected');
+}
+
+function goSummary(){
+  if(!state.selectedDelivery){alert('يرجى اختيار شركة توصيل');return;}
+  const r=state.selectedRest,d=state.selectedDelivery,f=getTotal(),g=f+d.fee;
+  const notes=document.getElementById('order-notes').value;
+  let items='';
+  r.menu.forEach(i=>{if((state.cart[i.id]||0)>0)items+='<div class="summary-row"><span class="summary-label">'+i.name+' × '+state.cart[i.id]+'</span><span class="summary-val">'+(i.price*state.cart[i.id]).toLocaleString()+' ل.س</span></div>';});
+  document.getElementById('summary-content').innerHTML='<div style="background:var(--bg3);border-radius:12px;padding:14px;margin-bottom:16px;border:0.5px solid var(--border)"><div style="font-size:12px;color:var(--text3);margin-bottom:4px">المطعم</div><div style="font-size:15px;font-weight:500;color:var(--text)">'+r.icon+' '+r.name+'</div></div><div class="section-title">الوجبات</div>'+items+'<div class="summary-row"><span class="summary-label"><i class="ti ti-motorbike" style="font-size:13px;vertical-align:-1px;margin-left:4px"></i>'+d.name+'</span><span class="summary-val">'+d.fee.toLocaleString()+' ل.س</span></div>'+(notes?'<div class="summary-row"><span class="summary-label">ملاحظات</span><span class="summary-val" style="font-size:12px;max-width:55%;text-align:left">'+notes+'</span></div>':'')+'<div class="total-row"><span class="total-label">المجموع الكلي</span><span class="total-val">'+g.toLocaleString()+' ل.س</span></div>';
+  show('s-summary');
+}
+
+function selectPay(method){
+  state.payMethod=method;
+  document.querySelectorAll('.pay-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('pay-'+method).classList.add('selected');
+  const sham=document.getElementById('shamcash-details');
+  if(method==='sham'){sham.style.display='block';document.getElementById('sham-num').textContent=state.selectedRest.shamcash;}
+  else sham.style.display='none';
+  document.getElementById('send-section').style.display='block';
+  document.getElementById('waiting-box').style.display='none';
+}
+
+function buildMsg(){
+  const r=state.selectedRest,d=state.selectedDelivery,u=state.user,f=getTotal(),g=f+d.fee;
+  const notes=document.getElementById('order-notes').value;
+  let items='';
+  r.menu.forEach(i=>{if((state.cart[i.id]||0)>0)items+='• '+i.name+' × '+state.cart[i.id]+' = '+(i.price*state.cart[i.id]).toLocaleString()+' ل.س\n';});
+  const pay=state.payMethod==='cash'?'💵 نقدي (كاش)':'📱 تحويل شام كاش';
+  return '🍽️ *طلب جديد — مطعمك ببيتك*\n━━━━━━━━━━━━━━━━\n👤 العميل: '+u.name+'\n📞 الهاتف: '+u.phone+'\n🏙️ المحافظة: '+u.gov+'\n━━━━━━━━━━━━━━━━\n📋 *الطلب:*\n'+items+'━━━━━━━━━━━━━━━━\n💰 الطعام: '+f.toLocaleString()+' ل.س\n🛵 التوصيل: '+d.fee.toLocaleString()+' ل.س\n💵 *المجموع: '+g.toLocaleString()+' ل.س*\n💳 الدفع: '+pay+'\n'+(notes?'📝 ملاحظات: '+notes+'\n':'')+'\n⏰ '+new Date().toLocaleString('ar-SY');
+}
+
+function openWhatsapp(){
+  window.open('https://wa.me/'+state.selectedRest.phone+'?text='+encodeURIComponent(buildMsg()),'_blank');
+  document.getElementById('waiting-box').style.display='block';
+  document.getElementById('btn-open-wa').innerHTML='<i class="ti ti-brand-whatsapp"></i> إعادة فتح واتساب';
+}
+
+function confirmDone(){
+  const r=state.selectedRest,d=state.selectedDelivery,f=getTotal(),g=f+d.fee;
+  let items='';
+  r.menu.forEach(i=>{if((state.cart[i.id]||0)>0)items+='<div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="color:var(--text2)">'+i.name+' × '+state.cart[i.id]+'</span><span style="color:var(--orange)">'+(i.price*state.cart[i.id]).toLocaleString()+' ل.س</span></div>';});
+  document.getElementById('order-ref').innerHTML=items+'<div style="display:flex;justify-content:space-between;padding-top:8px;border-top:0.5px solid var(--border);margin-top:6px"><span style="color:var(--text2)">التوصيل</span><span>'+d.fee.toLocaleString()+' ل.س</span></div><div style="display:flex;justify-content:space-between;font-weight:500;color:var(--orange);margin-top:6px"><span>المجموع</span><span>'+g.toLocaleString()+' ل.س</span></div>';
+  document.getElementById('success-msg').textContent='طلبك وصل إلى '+r.name+' عبر واتساب. سيتواصل معك المطعم على '+state.user.phone+' قريباً.';
+  show('s-success');
+}
+
+function newOrder(){
+  state.cart={};state.selectedRest=null;state.selectedDelivery=null;state.payMethod=null;
+  document.getElementById('waiting-box').style.display='none';
+  document.getElementById('send-section').style.display='none';
+  document.querySelectorAll('.pay-card').forEach(c=>c.classList.remove('selected'));
+  show('s-restaurants');
+}
+
+renderRestaurants();
+</script>
+</body>
+</html>
